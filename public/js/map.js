@@ -48,7 +48,7 @@ export function initMap(el, locateBtn, facilities = []) {
         (pos) => {
           if (!map) return;
           const ll = [pos.coords.longitude, pos.coords.latitude];
-          if (!meMarker) meMarker = new maplibregl.Marker({ color: "#739246" });
+          if (!meMarker) meMarker = new maplibregl.Marker({ color: "#94c11f" });
           meMarker.setLngLat(ll).addTo(map);
           map.flyTo({ center: ll, zoom: 13 });
         },

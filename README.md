@@ -83,6 +83,10 @@ Cele 2 s dla skanu i 10 s dla obsługi wejścia wymagają pomiaru na docelowych 
 
 Mapa: © OpenStreetMap, OpenFreeMap, OpenMapTiles (atrybucja pozostaje na mapie). Zdjęcia ilustracyjne: Unsplash, identyfikatory źródeł `1554068865-24cecd4e34b8`, `1530549387789-4c1017266635`, `1505666287802-931dc83948e9`, `1526232761682-d26e03ac148e`.
 
+## Identyfikacja MOSiR Lublin
+
+W aplikacji użyto oryginalnego logo SVG i ikon pobranych z [mosir.lublin.pl](https://mosir.lublin.pl/) oraz zieleni #94C11F, szarości #575756 i czerwieni #E30613 obecnych w materiałach tej strony. Logo występuje w menu komputera i nagłówku mobilnym; kolory obejmują przyciski, aktywną nawigację, bilet oraz mapę. Ikony przeglądarki i PWA pochodzą z tego samego źródła. Pochodzenie plików i szczegóły palety: [public/brand/README.md](public/brand/README.md).
+
 ## Zrzuty ekranu
 
 Widok mieszkańca na komputerze:

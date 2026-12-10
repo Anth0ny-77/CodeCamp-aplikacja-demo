@@ -1,4 +1,4 @@
-const VERSION = "po-lekcjach-v2";
+const VERSION = "po-lekcjach-mosir-v3";
 const SHELL = [
   "/",
   "/index.html",
@@ -9,7 +9,10 @@ const SHELL = [
   "/js/map.js",
   "/js/profile.js",
   "/manifest.webmanifest",
-  "/icons/icon.svg",
+  "/brand/mosir-lublin.svg",
+  "/icons/favicon-32.png",
+  "/icons/apple-touch-icon.png",
+  "/icons/icon-512.png",
   "/icons/icon-192.png",
   "/images/court.jpg",
   "/images/pool.jpg",

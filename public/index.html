@@ -6,17 +6,17 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Po lekcjach — sport blisko Ciebie</title>
+    <title>Po lekcjach — MOSiR Lublin · demo</title>
     <meta
       name="description"
       content="Znajdź szkolny obiekt sportowy w Lublinie. Zarezerwuj czas dla siebie i wejdź z biletem QR. Demo CodeCamp."
     />
-    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="theme-color" content="#3f3f3e" />
     <meta name="color-scheme" content="light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Po lekcjach" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css" />
     <link rel="stylesheet" href="/css/app.css" />
@@ -26,15 +26,17 @@
       <a
         class="brand"
         href="#/odkrywaj"
-        aria-label="Po lekcjach — strona główna"
-        ><span class="brand-symbol"
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 19 19 5M5 5h14v14" /></svg></span
-        ><span
-          >po lekcjach<span class="brand-period">.</span
-          ><small>LUBLIN W RUCHU</small></span
-        ></a
+        aria-label="MOSiR Lublin — Po lekcjach, strona główna"
       >
+        <img
+          class="mosir-logo"
+          src="/brand/mosir-lublin.svg"
+          width="274"
+          height="77"
+          alt="MOSiR Lublin"
+        />
+        <small>PO LEKCJACH · LUBLIN W RUCHU</small>
+      </a>
       <div class="nav-label">TWÓJ CZAS NA SPORT</div>
       <nav class="main-nav" aria-label="Menu główne">
         <a href="#/odkrywaj" data-nav="odkrywaj"
@@ -66,7 +68,12 @@
           ><span data-icon="scan"></span>Stacja demonstracyjna</a
         >
         <div class="city-brand">
-          <b>LUBLIN</b><span>miasto inspiracji</span>
+          <a
+            href="https://mosir.lublin.pl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MOSiR „Bystrzyca”<small>w Lublinie</small></a
+          >
         </div>
         <p>Projekt CodeCamp · wersja demo</p>
       </div>
@@ -74,7 +81,17 @@
     <div class="workspace">
       <header class="topbar">
         <div class="mobile-brand">
-          <a href="#/odkrywaj">po lekcjach<span>.</span></a>
+          <a
+            href="#/odkrywaj"
+            aria-label="MOSiR Lublin — Po lekcjach, strona główna"
+            ><img
+              class="mosir-logo"
+              src="/brand/mosir-lublin.svg"
+              width="274"
+              height="77"
+              alt="MOSiR Lublin"
+            /><small>PO LEKCJACH</small></a
+          >
         </div>
         <div class="location">
           <span data-icon="pin"></span><b>Lublin</b
@@ -96,7 +113,7 @@
       </main>
       <footer class="footer">
         <span>Więcej ruchu. Bliżej siebie.</span
-        ><span>Po lekcjach · Lublin <span data-icon="arrow"></span></span>
+        ><span>Po lekcjach · MOSiR Lublin <span data-icon="arrow"></span></span>
       </footer>
     </div>
     <nav class="mobile-tabs" aria-label="Menu mobilne">
