@@ -1,58 +1,117 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>x</title>
-  <meta name="description" content="x">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="light">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <!-- iOS (zainstalowana PWA): „default” = system rezerwuje miejsce na notch / Dynamic Island. -->
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="x">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="/css/app.css">
-</head>
-<body>
-  <div id="app" class="app">
-    <header class="topbar">
-      <h1 class="brand">x</h1>
-      <a href="#/profile" class="profile-btn" id="profileBtn" aria-label="Konto">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.4-3.3 4-4.8 7-4.8s5.6 1.5 7 4.8"/></svg>
-      </a>
-    </header>
-
-    <main id="views">
-      <section id="view-map" class="view view-map" data-view="map" aria-label="Mapa">
-        <div id="map" class="map" role="region" aria-label="Mapa"></div>
-        <button class="map-fab" id="locateBtn" type="button" aria-label="Pokaż moją okolicę">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>
-        </button>
-      </section>
-      <section id="view-empty" class="view view-empty" data-view="empty" aria-label="Pusta zakładka" hidden>
-        <p class="empty-note">Pusta zakładka</p>
-      </section>
-      <section id="view-profile" class="view view-profile" data-view="profile" aria-label="Konto" hidden></section>
-    </main>
-
-    <nav class="tabs" aria-label="Sekcje">
-      <a href="#/map" class="tab" data-tab="map" aria-label="Mapa">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-      </a>
-      <a href="#/empty" class="tab" data-tab="empty" aria-label="Pusta zakładka">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
-      </a>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Po lekcjach — sport blisko Ciebie</title>
+    <meta
+      name="description"
+      content="Znajdź szkolny obiekt sportowy w Lublinie. Zarezerwuj czas dla siebie i wejdź z biletem QR. Demo CodeCamp."
+    />
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Po lekcjach" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a
+        class="brand"
+        href="#/odkrywaj"
+        aria-label="Po lekcjach — strona główna"
+        ><span class="brand-symbol"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19 19 5M5 5h14v14" /></svg></span
+        ><span
+          >po lekcjach<span class="brand-period">.</span
+          ><small>LUBLIN W RUCHU</small></span
+        ></a
+      >
+      <div class="nav-label">TWÓJ CZAS NA SPORT</div>
+      <nav class="main-nav" aria-label="Menu główne">
+        <a href="#/odkrywaj" data-nav="odkrywaj"
+          ><span data-icon="compass"></span>Odkrywaj obiekty</a
+        >
+        <a href="#/mapa" data-nav="mapa"
+          ><span data-icon="map"></span>Mapa obiektów</a
+        >
+        <a href="#/rezerwacje" data-nav="rezerwacje"
+          ><span data-icon="ticket"></span>Moje rezerwacje<span
+            id="bookingCount"
+            class="nav-count"
+            hidden
+          ></span
+        ></a>
+        <a href="#/ulubione" data-nav="ulubione"
+          ><span data-icon="heart"></span>Ulubione</a
+        >
+      </nav>
+      <div class="sidebar-callout">
+        <span class="little-spark">✳</span>
+        <h3>Blisko domu.<br />Daleko od nudy.</h3>
+        <p>Szkolne obiekty po lekcjach otwierają się dla Ciebie.</p>
+        <a href="#/pomoc">Jak to działa? <span data-icon="arrow"></span></a>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="#/pomoc"><span data-icon="help"></span>Pomoc i zasady</a
+        ><a href="#/demo"
+          ><span data-icon="scan"></span>Stacja demonstracyjna</a
+        >
+        <div class="city-brand">
+          <b>LUBLIN</b><span>miasto inspiracji</span>
+        </div>
+        <p>Projekt CodeCamp · wersja demo</p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <a href="#/odkrywaj">po lekcjach<span>.</span></a>
+        </div>
+        <div class="location">
+          <span data-icon="pin"></span><b>Lublin</b
+          ><span class="location-sep">/</span><span>Sport po sąsiedzku</span>
+        </div>
+        <div class="header-actions">
+          <span class="demo-badge"><i></i> Wersja demo</span
+          ><a
+            id="profileBtn"
+            href="#/profile"
+            class="profile-btn"
+            aria-label="Konto demo"
+            ><span data-icon="user"></span
+          ></a>
+        </div>
+      </header>
+      <main id="content" tabindex="-1">
+        <div class="loading">Ładujemy sportowe możliwości…</div>
+      </main>
+      <footer class="footer">
+        <span>Więcej ruchu. Bliżej siebie.</span
+        ><span>Po lekcjach · Lublin <span data-icon="arrow"></span></span>
+      </footer>
+    </div>
+    <nav class="mobile-tabs" aria-label="Menu mobilne">
+      <a href="#/odkrywaj" data-nav="odkrywaj"
+        ><span data-icon="compass"></span>Odkrywaj</a
+      ><a href="#/mapa" data-nav="mapa"><span data-icon="map"></span>Mapa</a
+      ><a href="#/rezerwacje" data-nav="rezerwacje"
+        ><span data-icon="ticket"></span>Rezerwacje</a
+      ><a href="#/ulubione" data-nav="ulubione"
+        ><span data-icon="heart"></span>Ulubione</a
+      >
     </nav>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Wersja MapLibre zgodna z CSP (bez eval); worker ładowany z tego samego serwera. -->
-  <script src="/vendor/maplibre/maplibre-gl-csp.js"></script>
-  <script type="module" src="/js/app.js"></script>
-</body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/vendor/maplibre/maplibre-gl-csp.js"></script>
+    <script src="/vendor/jsqr.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
 </html>
