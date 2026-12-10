@@ -1,0 +1,20 @@
+{
+  "name": "x",
+  "version": "0.1.0",
+  "private": true,
+  "description": "x – szkielet aplikacji: mapa i pusta zakładka (PWA)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js",
+    "screens": "node test/e2e/screens.mjs"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "maplibre-gl": "^5.24.1"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>x</title>
+  <meta name="description" content="x">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- iOS (zainstalowana PWA): „default” = system rezerwuje miejsce na notch / Dynamic Island. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="x">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <h1 class="brand">x</h1>
+    </header>
+
+    <main id="views">
+      <section id="view-map" class="view view-map" data-view="map" aria-label="Mapa">
+        <div id="map" class="map" role="region" aria-label="Mapa"></div>
+        <button class="map-fab" id="locateBtn" type="button" aria-label="Pokaż moją okolicę">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L4 11l7 2 2 7z"/></svg>
+        </button>
+      </section>
+      <section id="view-empty" class="view view-empty" data-view="empty" aria-label="Pusta zakładka" hidden>
+        <p class="empty-note">Pusta zakładka</p>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Sekcje">
+      <a href="#/map" class="tab" data-tab="map" aria-label="Mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      </a>
+      <a href="#/empty" class="tab" data-tab="empty" aria-label="Pusta zakładka">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+      </a>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Wersja MapLibre zgodna z CSP (bez eval); worker ładowany z tego samego serwera. -->
+  <script src="/vendor/maplibre/maplibre-gl-csp.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
