@@ -22,6 +22,9 @@
   <div id="app" class="app">
     <header class="topbar">
       <h1 class="brand">x</h1>
+      <a href="#/profile" class="profile-btn" id="profileBtn" aria-label="Konto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 19.5c1.4-3.3 4-4.8 7-4.8s5.6 1.5 7 4.8"/></svg>
+      </a>
     </header>
 
     <main id="views">
@@ -34,6 +37,7 @@
       <section id="view-empty" class="view view-empty" data-view="empty" aria-label="Pusta zakładka" hidden>
         <p class="empty-note">Pusta zakładka</p>
       </section>
+      <section id="view-profile" class="view view-profile" data-view="profile" aria-label="Konto" hidden></section>
     </main>
 
     <nav class="tabs" aria-label="Sekcje">

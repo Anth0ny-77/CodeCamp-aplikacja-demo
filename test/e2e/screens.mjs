@@ -41,6 +41,32 @@ for (const [name, dev] of [['iphone', devices['iPhone 14']], ['android', devices
   check(`${name}: pasek się nie chowa`, barLater === barEmpty[0]);
   const noAnim = await page.evaluate(() => [...document.querySelectorAll('*')].every((e) => { const s = getComputedStyle(e); return (s.transitionDuration === '0s' || s.transitionDuration === '') && s.animationName === 'none'; }));
   check(`${name}: bez animacji i przejść w interfejsie`, noAnim);
+  // konto demo: załóż → zdjęcie + opis → zapis przetrwa odświeżenie → usuń
+  page.on('dialog', (d) => d.accept());
+  await page.click('#profileBtn');
+  await page.waitForSelector('#pf-new-nick');
+  await page.screenshot({ path: `${OUT}${name}-3-zaloz-konto.png` });
+  await page.fill('#pf-new-nick', 'Ola');
+  await page.click('form.profile button[type=submit]');
+  await page.waitForSelector('#pf-nick');
+  await page.setInputFiles('#pf-photo', new URL('./fixtures/avatar-gps.jpg', import.meta.url).pathname);
+  await page.waitForSelector('.pf-pic img.avatar');
+  await page.fill('#pf-bio', 'Lubię mapy i spacery.');
+  await page.click('form.profile button[type=submit]');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}${name}-4-konto.png` });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('x.profile')));
+  const exifFree = saved?.avatar && !atob(saved.avatar.split(',')[1]).includes('Exif');
+  check(`${name}: konto zapisane na telefonie (ksywka, opis, zdjęcie bez EXIF/GPS)`, saved?.nick === 'Ola' && saved.bio === 'Lubię mapy i spacery.' && exifFree);
+  await page.reload(); await page.waitForSelector('#profileBtn img.avatar');
+  check(`${name}: po odświeżeniu zdjęcie w prawym górnym rogu`, !!(await page.$('#profileBtn img.avatar')));
+  await page.click('.tab[data-tab="map"]');
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}${name}-5-mapa-z-kontem.png` });
+  await page.click('#profileBtn');
+  await page.click('button.danger');
+  await page.waitForSelector('#pf-new-nick');
+  check(`${name}: usunięcie konta czyści dane`, (await page.evaluate(() => localStorage.getItem('x.profile'))) === null);
   check(`${name}: bez błędów w konsoli`, errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
