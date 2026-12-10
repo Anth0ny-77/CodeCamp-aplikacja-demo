@@ -1,27 +1,11 @@
-# x na telefonie przez prywatny HTTPS Tailscale (bez publikowania w internecie, Funnel wyłączony).
-# Sekrety tylko w pliku .env obok tego pliku (nie trafia do repo). Wzór: .env.example
+# x – zwykłe uruchomienie, bez żadnych kluczy i kont: http://localhost:3000
+#   docker compose up -d --build
+# Wersja z prywatnym HTTPS na telefon (Tailscale, własny klucz): docker-compose.tailscale.yml
 services:
-  tailscale:
-    image: tailscale/tailscale:stable
-    hostname: ${TS_HOSTNAME:-x-demo}
-    environment:
-      TS_AUTHKEY: ${TS_AUTHKEY:?Ustaw TS_AUTHKEY w pliku .env}
-      TS_STATE_DIR: /var/lib/tailscale
-      TS_SERVE_CONFIG: /config/serve.json
-      TS_USERSPACE: "true"
-    volumes:
-      - ts-state:/var/lib/tailscale
-      - ./docker/tailscale:/config:ro
-    restart: unless-stopped
-
   app:
     build: .
-    network_mode: service:tailscale   # aplikacja widoczna tylko w Twojej sieci Tailscale
-    depends_on: [tailscale]
+    ports:
+      - "127.0.0.1:3000:3000"   # tylko ten komputer; zmień na "3000:3000", żeby otworzyć z telefonu w tej samej sieci Wi-Fi
     environment:
-      HOST: 127.0.0.1
-      TRUST_PROXY: "1"
+      HOST: 0.0.0.0
     restart: unless-stopped
-
-volumes:
-  ts-state:
