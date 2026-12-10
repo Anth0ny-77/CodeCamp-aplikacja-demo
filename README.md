@@ -82,3 +82,17 @@ Cele 2 s dla skanu i 10 s dla obsługi wejścia wymagają pomiaru na docelowych 
 - `test/` — testy reguł i scenariuszy przeglądarkowych.
 
 Mapa: © OpenStreetMap, OpenFreeMap, OpenMapTiles (atrybucja pozostaje na mapie). Zdjęcia ilustracyjne: Unsplash, identyfikatory źródeł `1554068865-24cecd4e34b8`, `1530549387789-4c1017266635`, `1505666287802-931dc83948e9`, `1526232761682-d26e03ac148e`.
+
+## Zrzuty ekranu
+
+Widok mieszkańca na komputerze:
+
+![Odkrywanie obiektów na komputerze](docs/screenshots/odkrywaj-desktop.png)
+
+| Telefon mieszkańca                                     | Bilet QR                                               |
+| ------------------------------------------------------ | ------------------------------------------------------ |
+| ![Widok mobilny](docs/screenshots/odkrywaj-mobile.png) | ![Bilet demonstracyjny](docs/screenshots/bilet-qr.png) |
+
+Stacja prezentacji na drugim urządzeniu:
+
+![Stacja demonstracyjna](docs/screenshots/stacja-demo.png)
