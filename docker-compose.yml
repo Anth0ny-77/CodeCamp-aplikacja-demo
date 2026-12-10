@@ -1,11 +1,16 @@
-# x – zwykłe uruchomienie, bez żadnych kluczy i kont: http://localhost:3000
+# Po lekcjach — zwykłe uruchomienie, bez żadnych kluczy i kont: http://localhost:3000
 #   docker compose up -d --build
 # Wersja z prywatnym HTTPS na telefon (Tailscale, własny klucz): docker-compose.tailscale.yml
 services:
   app:
     build: .
     ports:
-      - "127.0.0.1:3000:3000"   # tylko ten komputer; zmień na "3000:3000", żeby otworzyć z telefonu w tej samej sieci Wi-Fi
+      - "127.0.0.1:3000:3000" # tylko ten komputer; zmień na "3000:3000", żeby otworzyć z telefonu w tej samej sieci Wi-Fi
     environment:
       HOST: 0.0.0.0
+    volumes:
+      - demo-data:/app/data
     restart: unless-stopped
+
+volumes:
+  demo-data:

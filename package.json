@@ -1,8 +1,8 @@
 {
-  "name": "x",
+  "name": "po-lekcjach",
   "version": "0.1.0",
   "private": true,
-  "description": "x – szkielet aplikacji: mapa i pusta zakładka (PWA)",
+  "description": "Po lekcjach — rezerwacje szkolnych obiektów sportowych w Lublinie (demo CodeCamp)",
   "type": "module",
   "engines": {
     "node": ">=22.13"
@@ -15,6 +15,12 @@
   },
   "dependencies": {
     "express": "^4.22.3",
-    "maplibre-gl": "^5.24.1"
+    "jsqr": "^1.4.0",
+    "maplibre-gl": "^5.24.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "prettier": "^3.10.2"
   }
 }
